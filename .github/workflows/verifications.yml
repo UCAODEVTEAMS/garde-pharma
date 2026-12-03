@@ -1,0 +1,31 @@
+# Vérifications lancées à chaque pull request.
+# En semaine 2, l'équipe ajoute ici les tests de la stack choisie.
+name: Vérifications
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verifications:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Aucun fichier .env dans le dépôt
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.exemple$'; then
+            echo "::error::Un fichier .env a été ajouté. Retirez-le : les secrets ne vont pas dans le dépôt."
+            exit 1
+          fi
+
+      - name: Noms des fichiers de l'équipe
+        run: |
+          for f in equipe/*.md; do
+            name=$(basename "$f")
+            if ! echo "$name" | grep -Eq '^(README|_modele|[a-z0-9-]+)\.md$'; then
+              echo "::error file=$f::Nom attendu : prenom.md, en minuscules et sans accent (ex. aminata.md)."
+              exit 1
+            fi
+          done

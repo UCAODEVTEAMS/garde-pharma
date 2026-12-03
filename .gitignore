@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.exemple
+
+# Dépendances et builds
+node_modules/
+vendor/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+target/
+bin/
+obj/
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
